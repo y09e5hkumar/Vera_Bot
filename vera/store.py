@@ -105,8 +105,11 @@ class Store:
 
             actions = []
             for pr, tid, trg, mid, cid, out, recipient in chosen:
-                conv_id = f"conv_{mid}_{trg.get('kind')}_{tid[-12:]}" + (f"_{cid}" if cid else "")
+                conv_id = f"conv_{tid}" + (f"_{cid}" if cid else "")
                 conv_id = conv_id.replace(" ", "_")
+                base, n = conv_id, 2
+                while conv_id in self.conversations:  # spec: a tick must never reuse a conversation_id
+                    conv_id, n = f"{base}_{n}", n + 1
                 why = out["rationale"]
                 if out["send_as"] == "vera" and deferred.get(mid):
                     why += f" Chose this over {', '.join(sorted(set(deferred[mid])))} for the same merchant this tick (higher urgency/impact)."
