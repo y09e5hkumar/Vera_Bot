@@ -14,4 +14,4 @@ services:
       - key: VERA_TEAM_MEMBERS
         value: Yogesh Kumar
       - key: VERA_CONTACT_EMAIL
-        value: yogeh.kumar.ug1575@gmail.com
+        value: yogesh.kumar.ug23@nsut.ac.in

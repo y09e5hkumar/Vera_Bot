@@ -32,7 +32,7 @@ METADATA = {
     "approach": ("Deterministic composer: per-trigger-kind strategies over a provenance-checked fact layer "
                  "(merchant vs peer stats, digest, seasonal beats, live offers, history). One best signal per "
                  "recipient per tick; rule-based reply router for auto-reply, intent transition, opt-out and off-topic."),
-    "contact_email": os.environ.get("VERA_CONTACT_EMAIL", "yogeh.kumar.ug1575@gmail.com"),
+    "contact_email": os.environ.get("VERA_CONTACT_EMAIL", "yogesh.kumar.ug23@nsut.ac.in"),
     "version": "1.0.0",
     "submitted_at": "2026-12-15T00:00:00Z",
 }
