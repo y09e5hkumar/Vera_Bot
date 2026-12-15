@@ -12,6 +12,6 @@ services:
       - key: VERA_TEAM_NAME
         value: Team Vera
       - key: VERA_TEAM_MEMBERS
-        value: Your Name
+        value: Yogesh Kumar
       - key: VERA_CONTACT_EMAIL
-        value: you@example.com
+        value: yogeh.kumar.ug1575@gmail.com

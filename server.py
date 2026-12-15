@@ -27,12 +27,12 @@ STORE = Store()
 
 METADATA = {
     "team_name": os.environ.get("VERA_TEAM_NAME", "Team Vera"),
-    "team_members": [m.strip() for m in os.environ.get("VERA_TEAM_MEMBERS", "Your Name").split(",")],
+    "team_members": [m.strip() for m in os.environ.get("VERA_TEAM_MEMBERS", "Yogesh Kumar").split(",")],
     "model": "deterministic-rules-v1 (no LLM at runtime)",
     "approach": ("Deterministic composer: per-trigger-kind strategies over a provenance-checked fact layer "
                  "(merchant vs peer stats, digest, seasonal beats, live offers, history). One best signal per "
                  "recipient per tick; rule-based reply router for auto-reply, intent transition, opt-out and off-topic."),
-    "contact_email": os.environ.get("VERA_CONTACT_EMAIL", ""),
+    "contact_email": os.environ.get("VERA_CONTACT_EMAIL", "yogeh.kumar.ug1575@gmail.com"),
     "version": "1.0.0",
     "submitted_at": "2026-12-15T00:00:00Z",
 }
@@ -69,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
                                     "contexts_loaded": STORE.counts()})
         if p == "/v1/metadata":
             return self._send(200, METADATA)
+        if p == "":
+            return self._send(200, {"status": "ok", "service": "vera-bot"})
         return self._send(404, {"error": "not_found"})
 
     def do_HEAD(self):
