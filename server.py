@@ -71,6 +71,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, METADATA)
         return self._send(404, {"error": "not_found"})
 
+    def do_HEAD(self):
+        p = self.path.split("?")[0].rstrip("/")
+        self.send_response(200 if p in ("/v1/healthz", "/v1/metadata", "") else 404)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.end_headers()
+
     def do_POST(self):
         p = self.path.split("?")[0].rstrip("/")
         try:

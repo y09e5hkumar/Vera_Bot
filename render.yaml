@@ -1,10 +1,14 @@
 services:
   - type: web
     name: vera-bot
-    runtime: docker
+    runtime: python
     plan: free             # sleeps after 15 min idle — open /v1/healthz before the judge runs
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
     healthCheckPath: /v1/healthz
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
       - key: VERA_TEAM_NAME
         value: Team Vera
       - key: VERA_TEAM_MEMBERS
