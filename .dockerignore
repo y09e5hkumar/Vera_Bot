@@ -1,0 +1,8 @@
+magicpin-ai-challenge
+expanded
+tests
+scripts
+__pycache__
+*.pyc
+.DS_Store
+.git

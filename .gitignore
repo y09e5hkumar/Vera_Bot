@@ -1,0 +1,6 @@
+# magicpin's package (holds your judge API key) — never commit
+magicpin-ai-challenge/
+__pycache__/
+*.pyc
+.DS_Store
+.env
